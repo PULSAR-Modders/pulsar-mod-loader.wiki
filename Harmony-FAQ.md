@@ -110,7 +110,7 @@ public int SomeMethodName()  // returns `int`
 
 We can modify the return value by parameterizing a variable named `__result` that matches the return type (here, `int`).  This example uses a postfix, so `__result` will be the original method's actual return value.  Prefixes can also get `__result`, but it will contain the type's default value since the original method hasn't run at that point.
 
-Modifying the return value in a Postfix is probably most common, but modifying it in a prefix can be useful when preventing the original function from running.
+Modifying the return value during a postfix is probably most common, but setting it in a prefix can be useful when preventing the original function from running (read: replacing original function entirely).
 
 ```csharp
 [HarmonyPatch(typeof(SampleType))]
