@@ -10,9 +10,9 @@ Read the [official documentation](https://github.com/pardeike/Harmony/wiki) for 
 
 *See also: [patching](https://github.com/pardeike/Harmony/wiki/Patching)*
 
-Patching is modifying the original code to do extra things, like calling a plugin's code from the main game loop or changing the outcome of some method.
+Patching is modifying the original code to do extra things, like calling a plugin's code from the main game loop to add new things, or changing the outcome of some method.
 
-Most often, `Prefix` (run before original) and `Postfix` (run after original) are enough.  These functions can take many [optional parameters](https://github.com/pardeike/Harmony/wiki/Patching#patch-parameters) that grant access to things like the current instance (think `this`), return value, original arguments, and even (private) fields using triple underscore notation.  `ref` can also be used to write back to those variables (e.g., `ref int count`).
+`Prefix` (run before original) and `Postfix` (run after original) are often enough, but there are more options.  These functions can take many [optional parameters](https://github.com/pardeike/Harmony/wiki/Patching#patch-parameters) that grant access to things like the current instance (think `this`), return value, original arguments, and even (private) fields using triple underscore notation.  `ref` can also be used to write back to those variables (e.g., `ref int count`).
 
 Private members are not immediately accessible in these functions' scopes, but can use the `___tripleUnderscore` notation from above or reflection to gain access.
 
