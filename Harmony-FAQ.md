@@ -1,5 +1,3 @@
-# Harmony FAQ
-
 [`Harmony`](https://github.com/pardeike/Harmony) is the recommended library for modding the game's code.  With a few well placed "patches", a plugin can add or change just about anything.
 
 Harmony provides a clean API for using, replacing, or adding onto PULSAR's existing C# via non-destructive hooking.  It even helps prioritize or override patches of the same functions, just in case two mods don't play well by default.
