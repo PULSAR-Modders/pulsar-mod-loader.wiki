@@ -64,3 +64,37 @@ class MyPatchClass
     static void Prefix(...) { ... }
 }
 ```
+
+### Parameterizing Patches
+Given a class and method like this:
+```csharp
+class SampleType
+{
+    private string SecretName = "Dog";
+    
+    public void SomeMethodName(int count)
+    {
+        // Some Method Body
+    }
+}
+```
+
+The patch's parameter list can be filled out to access various things:
+```csharp
+[HarmonyPatch(typeof(SampleType))]
+[HarmonyPatch("SomeMethodName")]
+class ExamplePatches
+{
+    static void Prefix(SampleType __instance, ref string ___SecretName, int count)
+    {
+        // `__instance` is the actual `SampleType` object we're working with,
+        // but from a public perspective so we can't just do `__instance.SecretName`.
+        
+        // `___SecretName` refers to this instance's `SecretName` field despite being
+        // private due to some reflection magic.  We can even change the value and
+        // have it propagate back into the object thanks to using `ref`.
+        
+        // `count` is the same value passed to `SomeMethodName()` above.
+    }
+}
+```
