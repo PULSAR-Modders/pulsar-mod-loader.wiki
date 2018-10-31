@@ -55,6 +55,7 @@ class ExamplePatches
 ```
 
 ### Patching Constructors
+
 Note that the [official documentation](https://github.com/pardeike/Harmony/wiki/Target-Method-Annotations#constructors) is [out of date](https://github.com/pardeike/Harmony/issues/116) when it comes to constructors.  Instead of just specifying the target class and argument types, `MethodType.Constructor` is also necessary:
 
 ```csharp
@@ -66,6 +67,7 @@ class MyPatchClass
 ```
 
 ### Parameterizing Patches
+
 Given a class and method like this:
 ```csharp
 class SampleType
@@ -95,6 +97,29 @@ class ExamplePatches
         // have it propagate back into the object thanks to using `ref`.
         
         // `count` is the same value passed to `SomeMethodName()` above.
+    }
+}
+```
+
+### Intercepting and Changing Return Values
+
+Given a method with a return value:
+```csharp
+public int SomeMethodName()  // returns `int`
+```
+
+We can modify the return value by parameterizing a variable named `__result` that matches the return type (here, `int`).  This example uses a postfix, so `__result` will be the original method's actual return value.  Prefixes can also get `__result`, but it will contain the type's default value since the original method hasn't run at that point.
+
+Modifying the return value in a Postfix is probably most common, but modifying it in a prefix can be useful when preventing the original function from running.
+
+```csharp
+[HarmonyPatch(typeof(SampleType))]
+[HarmonyPatch("SomeMethodName")]
+class ExamplePatches
+{
+    static void Postfix(ref int __result)
+    {
+        __result = 10;
     }
 }
 ```
