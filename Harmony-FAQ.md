@@ -1,6 +1,6 @@
 [`Harmony`](https://github.com/pardeike/Harmony) is the recommended library for modding the game's code.  With a few well placed "patches", a plugin can add or change just about anything.
 
-Harmony provides a clean API for using, replacing, or adding onto PULSAR's existing C# via non-destructive hooking.  It even helps prioritize or override patches of the same functions, just in case two mods don't play well by default.
+Harmony provides a clean API for using, replacing, or adding onto PULSAR's existing C# via non-destructive hooking.  It even helps prioritize or override patches of the same methods, just in case two mods don't play well by default.
 
 ## Basic Features
 
@@ -12,9 +12,9 @@ Read the [official documentation](https://github.com/pardeike/Harmony/wiki) for 
 
 Patching is modifying the original code to do extra things, like calling a plugin's code from the main game loop to add new things, or changing the outcome of some method.
 
-`Prefix` (run before original) and `Postfix` (run after original) are often enough, but there are more options like `Prepare` (setup before patching) and `Transpiler` (modify original bytecode; see [tutorial](https://gist.github.com/pardeike/c02e29f9e030e6a016422ca8a89eefc9)).  These functions can take many [optional parameters](https://github.com/pardeike/Harmony/wiki/Patching#patch-parameters) that grant access to things like the current instance (think `this`), return value, original arguments, and even (private) fields using triple underscore notation.  `ref` can also be used to write back to those variables (e.g., `ref int count`).
+`Prefix` (run before original) and `Postfix` (run after original) are often enough, but there are more options like `Prepare` (setup before patching) and `Transpiler` (modify original method's bytecode/change the middle of a method; [see tutorial](https://gist.github.com/pardeike/c02e29f9e030e6a016422ca8a89eefc9)).  These Harmony methods can take many [optional parameters](https://github.com/pardeike/Harmony/wiki/Patching#patch-parameters) that grant access to things like the current instance (think `this`), return value, original arguments, and even (private) fields using triple underscore notation.  `ref` can also be used to write back to those variables (e.g., `ref int count`).
 
-Private members are not immediately accessible in these functions' scopes, but can use the `___tripleUnderscore` notation from above or reflection to gain access.
+Private members are not immediately accessible in these methods' scopes, but can use the `___tripleUnderscore` notation from above or reflection to gain access.
 
 ### Reflection
 
@@ -22,13 +22,13 @@ Private members are not immediately accessible in these functions' scopes, but c
 
 Reflection essentially allows looking into and modify types at runtime, regardless of access modifiers.  This means plugins can use private fields and methods when extending existing types, which wouldn't be possible normally.
 
-Harmony provides a few utilities to simplify reflections, namely [`AccessTools`](https://github.com/pardeike/Harmony/wiki/Utilities#accesstools) and [`Traverse`](https://github.com/pardeike/Harmony/wiki/Utilities#traverse).  These will take care of boilerplate and help keep plugin code readable when reflecting on types.
+Harmony provides a few utilities to simplify reflections, namely [`AccessTools`](https://github.com/pardeike/Harmony/wiki/Utilities#accesstools) and [`Traverse`](https://github.com/pardeike/Harmony/wiki/Utilities#traverse).  These take care of boilerplate and help keep plugin code readable when reflecting on types.
 
 ### Prioritization
 
 *See also: [priority annotations](https://github.com/pardeike/Harmony/wiki/Prioritiy-annotations)*
 
-Patches can be prioritized to ensure multiple patches of the same function run in a certain order, even between two "competing" plugins.  Prioritization can be done numerically, or using another plugin's `HarmonyIdentifier` to guarantee code always runs before/after/other relation to that plugin's code.
+Patches can be prioritized to ensure multiple patches of the same method run in a certain order, even between two "competing" plugins.  Prioritization can be done numerically, or using another plugin's `HarmonyIdentifier` to guarantee code always runs before/after/other relation to that plugin's code.
 
 Prioritization can be very useful when depending on another plugin's code to run first, such as library-like plugins.
 
@@ -110,7 +110,7 @@ public int SomeMethodName()  // returns `int`
 
 We can modify the return value by parameterizing a variable named `__result` that matches the return type (here, `int`).  This example uses a postfix, so `__result` will be the original method's actual return value.  Prefixes can also get `__result`, but it will contain the type's default value since the original method hasn't run at that point.
 
-Modifying the return value during a postfix is probably most common, but setting it in a prefix can be useful when preventing the original function from running (read: replacing original function entirely).
+Modifying the return value during a postfix is probably most common, but setting it in a prefix can be useful when preventing the original method from running (read: replacing original method entirely).
 
 ```csharp
 [HarmonyPatch(typeof(SampleType))]
