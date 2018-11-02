@@ -66,6 +66,8 @@ class MyPatchClass
 }
 ```
 
+Additionally, Harmony 1.2+ won't patch inherited constructors since they technically don't belong to the target class.  For example, almost all Unity game object scripts inherit from `MonoBehaviour` and make use of `Awake()` and `Start()` instead of a traditional constructor.  Therefore, these classes' constructors can't be easily patched.
+
 ### Parameterizing Patches
 
 Given a class and method like this:
