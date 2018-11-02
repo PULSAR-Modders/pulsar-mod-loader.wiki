@@ -12,7 +12,7 @@ Read the [official documentation](https://github.com/pardeike/Harmony/wiki) for 
 
 Patching is modifying the original code to do extra things, like calling a plugin's code from the main game loop to add new things, or changing the outcome of some method.
 
-`Prefix` (run before original) and `Postfix` (run after original) are often enough, but there are more options.  These functions can take many [optional parameters](https://github.com/pardeike/Harmony/wiki/Patching#patch-parameters) that grant access to things like the current instance (think `this`), return value, original arguments, and even (private) fields using triple underscore notation.  `ref` can also be used to write back to those variables (e.g., `ref int count`).
+`Prefix` (run before original) and `Postfix` (run after original) are often enough, but there are more options like `Prepare` (setup before patching) and `Transpiler` (modify original bytecode; see [tutorial](https://gist.github.com/pardeike/c02e29f9e030e6a016422ca8a89eefc9)).  These functions can take many [optional parameters](https://github.com/pardeike/Harmony/wiki/Patching#patch-parameters) that grant access to things like the current instance (think `this`), return value, original arguments, and even (private) fields using triple underscore notation.  `ref` can also be used to write back to those variables (e.g., `ref int count`).
 
 Private members are not immediately accessible in these functions' scopes, but can use the `___tripleUnderscore` notation from above or reflection to gain access.
 
