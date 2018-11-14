@@ -8,7 +8,7 @@ Read the [official documentation](https://github.com/pardeike/Harmony/wiki) for 
 
 ### Patching
 
-*See also: [patching](https://github.com/pardeike/Harmony/wiki/Patching), [transpiler tutorial](https://gist.github.com/pardeike/c02e29f9e030e6a016422ca8a89eefc9)*
+*See also: [patching](https://github.com/pardeike/Harmony/wiki/Patching); [transpiler tutorial](https://gist.github.com/pardeike/c02e29f9e030e6a016422ca8a89eefc9)*
 
 Patching is modifying the original code to do extra things, like calling a plugin's code from the main game loop to add new things, or changing the outcome of some method.
 
