@@ -1,5 +1,5 @@
 ## Development Environments
- * [VS2017 Community](https://visualstudio.microsoft.com/vs/community/) - (Windows, Mac) Microsoft's free IDE with C# support.  Make sure the [`.NET Desktop Development` workload](https://i.imgur.com/D6AEl46.png) and [`.NET Framework 3.5` component](https://i.imgur.com/LqyVxex.png) are installed.
+ * [VS2017 Community](https://visualstudio.microsoft.com/vs/community/) - (Windows, Mac) Microsoft's free IDE with C# support.  Make sure the [`.NET Desktop Development` workload](https://i.imgur.com/D6AEl46.png) and [`.NET Framework 3.5` component](https://i.imgur.com/BtaAnor.png) are installed.
 
 ## Executables
 
