@@ -8,7 +8,7 @@ SET PLUGIN_DIR="C:\Program Files (x86)\Steam\steamapps\common\PULSARLostColony\P
 
 IF EXIST %PLUGIN_DIR% (
     ECHO Copying DLLs to Plugins directory...
-    XCOPY /Y /F $(TargetPath) %PLUGIN_DIR%
+    XCOPY /Y /F "$(TargetPath)" %PLUGIN_DIR%
 )
 ```
 
