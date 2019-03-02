@@ -7,7 +7,7 @@ Additionally, reference the following assemblies in your plugin project:
  * `UnityEngine.CoreModule.dll` (Engine code)
  * `UnityEngine.*.dll` (optional; specific DLL depends what changes are made)
 
-Plugins must also contain a subclass of `[PulsarPluginLoader.PulsarPlugin]` for plugin initialization.  This class is instantiated once during game startup (currently before `PLGlobal.Awake()`), so do plugin setup its constructor.  The base constructor already loads Harmony, so only overriding `protected string HarmonyIdentifier()` may be enough for simple plugins.  To extend setup, override the constructor with a call to base:
+Plugins must also contain a subclass of `PulsarPluginLoader.PulsarPlugin` for plugin initialization.  This class is instantiated once during game startup (currently before `PLGlobal.Awake()`), so do plugin setup its constructor.  The base constructor already loads Harmony, so only overriding `protected string HarmonyIdentifier()` may be enough for simple plugins.  To extend setup, override the constructor with a call to base:
 
 ```csharp
 class MyPlugin : PulsarPlugin
