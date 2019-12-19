@@ -29,3 +29,19 @@ IF DEFINED %PULSAR_PATH% (
     * Was the path surrounded with double quotes (`"`) when running `setx`?
   * **`PULSAR_PATH` is definitely right, but Visual Studio doesn't pick up on it.**
     * Restart Visual Studio.  Like Command Prompt, VS doesn't noticed changes to environment variables while it's running.
+
+## Auto-Copy Solution Items to Project Output Directory
+It is sometimes desirable to copy Solution Items to a Project's output directory on build, such as `README.md`.  Instead of adding Solution Items again to the Project and changing copy settings or writing OS-dependent Post-Build Events, msbuild tasks can do this more cleanly.
+
+In the Solution Explorer, right click the project > `Unload Project`.  Right click again > `Edit Project.csproj` to edit it as an XML document.  Add the following as a child of the `<Project>` tag:
+```xml
+<Target Name="CopyFiles" AfterTargets="AfterBuild">
+  <CreateItem Include="$(SolutionDir)\*.md">
+    <Output TaskParameter="Include" ItemName="MarkdownFiles" />
+  </CreateItem>
+
+  <Copy SourceFiles="@(MarkdownFiles)"
+        DestinationFiles="@(MarkdownFiles->'$(OutDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+</Target>
+```
+Save, then right click the project > `Reload Project`.  Building this project now copies all `*.md` files from the base Solution directory on build.  To tweak the exact files included, update the `CreateItem` tag; it supports glob syntax in its `Include` and `Exclude` attributes.
