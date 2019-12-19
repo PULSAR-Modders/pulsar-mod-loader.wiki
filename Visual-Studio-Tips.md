@@ -45,3 +45,18 @@ In the Solution Explorer, right click the project > `Unload Project`.  Right cli
 </Target>
 ```
 Save, then right click the project > `Reload Project`.  Building this project now copies all `*.md` files from the base Solution directory on build.  To tweak the exact files included, update the `CreateItem` tag; it supports glob syntax in its `Include` and `Exclude` attributes.
+
+## Reducing Number of DLLs in Project Output Directory
+Most assemblies referenced by PULSAR mods are already part of the game or .NET in general, so only the mod and "non-standard" assemblies need to be distributed.  However, Visual Studio's default behavior is to copy all relevant assemblies to the output folder, so it may be too cluttered and confusing to decide what to distribute.  This can be changed so only important assemblies are copied, making distribution more straight forward.
+
+In the Solution Explorer, expand the mod project > `References`.  Highlight undesired references > right click > `Properties`, then set `Copy Local: False`.  Subsequent builds will not copy those assemblies, making it easier to pick files for distribution.
+
+![Copy Local: False](https://camo.githubusercontent.com/1e04885466fa81375247ec8dc739d29c7d14a2f5/68747470733a2f2f692e696d6775722e636f6d2f6d42504b3768752e706e67)
+
+In general, only assemblies specially added to your project need to be distributed (e.g., custom libraries or added via NuGet).  Some common assemblies that don't need to be copied:
+ * `0Harmony.dll`
+ * `Assembly-*.dll`
+ * `Pulsar.Assemblies.dll`
+ * `PulsarPluginLoader.dll`
+ * `System*.dll`
+ * `Unity*.dll`
