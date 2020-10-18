@@ -37,7 +37,7 @@ Next, edit the `.csproj` as an XML/text file, scroll to the bottom, then paste t
 </Target>
 ```
 
-To create new variables, extend the [`<ProptertyGroup>`](https://docs.microsoft.com/en-us/visualstudio/msbuild/propertygroup-element-msbuild?view=vs-2019) section and refer to it as `$(ElementName)` (e.g., `<ManagedDir>` -> `$(ManagedDir)`).  This is useful to keep things readable and easy to update, especially when reusing the same values in multiple locations.
+To create new variables, extend the [`<PropertyGroup>`](https://docs.microsoft.com/en-us/visualstudio/msbuild/propertygroup-element-msbuild?view=vs-2019) section and refer to it as `$(ElementName)` (e.g., `<ManagedDir>` -> `$(ManagedDir)`).  This is useful to keep things readable and easy to update, especially when reusing the same values in multiple locations.
 
 For variables that combine file paths, use `<CombinePath>` instead.  This saves headaches over slash types, trailing slashes, etc.
 
