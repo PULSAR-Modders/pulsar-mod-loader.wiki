@@ -1,50 +1,57 @@
 ## Auto-Copy to Plugin Dir on Build
-Instead of manually copying DLLs to the Plugins directory, Visual Studio's Post-Build Events can do it automatically after each successful build.  This saves a lot of copy/paste effort during rapid development.
+Instead of manually copying DLLs to the Plugins directory, MSBuild Targets can do it automatically after each successful build.  This saves a lot of copy/paste effort during rapid development.
 
 First, use Command Prompt to set the `PULSAR_PATH` environment variable to the directory containing `PULSAR_LostColony.exe` with no trailing slash, **and then restart Visual Studio**.  This helps keep things flexible when working with other developers who might use a different install path.
 ```batch
 setx PULSAR_PATH "C:\Program Files (x86)\Steam\steamapps\common\PULSARLostColony"
 ```
 
-Next, open Visual Studio, select the plugin's project and choose `Project > [Project Name] Properties...` from the menu, open the `Build Events` tab, then [paste the following under `Post-build event command line`](https://i.imgur.com/e2R7tFy.png):
+Next, edit the `.csproj` as an XML/text file, scroll to the bottom, then paste the following before the `</project>` end tag:
 
-```batch
-ECHO PULSAR_PATH=%PULSAR_PATH%
-IF DEFINED %PULSAR_PATH% (
-    SET PLUGIN_DIR="%PULSAR_PATH:"=%\PULSAR_LostColony_Data\Managed\Plugins\"
-
-    IF EXIST %PLUGIN_DIR% (
-        ECHO Copying DLLs to Plugins directory...
-        XCOPY /Y /F "$(TargetPath)" %PLUGIN_DIR%
-    )
-)
-```
-
-`$(TargetPath)` only points to the resulting assembly.  If necessary, update the `XCOPY` line to include any special dependencies to make sure everything gets loaded by the game.
-
-### Troubleshooting
-  * **The command "..." exited with code 255.** - Look above this error for the line starting with `PULSAR_PATH=`:
-    * Does that path look correct?
-    * Was any trailing slash removed? (`PULSARLostColony\` versus `PULSARLostColony`)
-    * Was the path surrounded with double quotes (`"`) when running `setx`?
-  * **`PULSAR_PATH` is definitely right, but Visual Studio doesn't pick up on it.**
-    * Restart Visual Studio.  Like Command Prompt, VS doesn't noticed changes to environment variables while it's running.
-
-## Auto-Copy Solution Items to Project Output Directory
-It is sometimes desirable to copy Solution Items to a Project's output directory on build, such as `README.md`.  Instead of adding Solution Items again to the Project and changing copy settings or writing OS-dependent Post-Build Events, msbuild tasks can do this more cleanly.
-
-In the Solution Explorer, right click the project > `Unload Project`.  Right click again > `Edit Project.csproj` to edit it as an XML document.  Add the following as a child of the `<Project>` tag:
 ```xml
-<Target Name="CopyFiles" AfterTargets="AfterBuild">
+<Target Name="CopyMarkdownFiles" AfterTargets="AfterBuild">
   <CreateItem Include="$(SolutionDir)\*.md">
     <Output TaskParameter="Include" ItemName="MarkdownFiles" />
   </CreateItem>
-
-  <Copy SourceFiles="@(MarkdownFiles)"
-        DestinationFiles="@(MarkdownFiles->'$(OutDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+  <Copy SourceFiles="@(MarkdownFiles)" DestinationFiles="@(MarkdownFiles->'$(OutDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+</Target>
+<Target Name="DeployPlugin" AfterTargets="CopyMarkdownFiles" Condition="'$(PULSAR_PATH)' != '' AND Exists('$(PULSAR_PATH)')">
+  <CombinePath BasePath="$(PULSAR_PATH)" Paths="PULSAR_LostColony_Data\Managed" >
+    <Output TaskParameter="CombinedPaths" PropertyName="ManagedDir"/>
+  </CombinePath>
+  <CombinePath BasePath="$(PULSAR_PATH)" Paths="PULSAR_LostColony_Data\Managed\Plugins" >
+    <Output TaskParameter="CombinedPaths" PropertyName="PluginsDir"/>
+  </CombinePath>
+  <CreateItem Include="$(TargetDir)\*.md">
+    <Output TaskParameter="Include" ItemName="MarkdownFiles" />
+  </CreateItem>
+  <CreateItem Include="$(TargetDir)\*.dll*">
+    <Output TaskParameter="Include" ItemName="Assemblies" />
+  </CreateItem>
+  <Message Importance="High" Text="Copying build output to Plugins directory: $(PluginsDir)" />
+  <Copy SourceFiles="@(MarkdownFiles)" DestinationFiles="@(MarkdownFiles->'$(PluginsDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+  <Copy SourceFiles="@(Assemblies)" DestinationFiles="@(Assemblies->'$(PluginsDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+</Target>
+<Target Name="DeployPluginFailed" AfterTargets="CopyMarkdownFiles" Condition="'$(PULSAR_PATH)' != '' AND !Exists('$(PULSAR_PATH)')">
+  <Message Importance="High" Text="PULSAR_PATH set but directory doesn't exist!  PULSAR_PATH='$(PULSAR_PATH)'" />
 </Target>
 ```
-Save, then right click the project > `Reload Project`.  Building this project now copies all `*.md` files from the base Solution directory on build.  To tweak the exact files included, update the `CreateItem` tag; it supports glob syntax in its `Include` and `Exclude` attributes.
+
+To create new variables, extend the [`<ProptertyGroup>`](https://docs.microsoft.com/en-us/visualstudio/msbuild/propertygroup-element-msbuild?view=vs-2019) section and refer to it as `$(ElementName)` (e.g., `<ManagedDir>` -> `$(ManagedDir)`).  This is useful to keep things readable and easy to update, especially when reusing the same values in multiple locations.
+
+For variables that combine file paths, use `<CombinePath>` instead.  This saves headaches over slash types, trailing slashes, etc.
+
+To change what gets included or excluded, add/update [`<CreateItem>`](https://docs.microsoft.com/en-us/visualstudio/msbuild/createitem-task?view=vs-2019) sections and [`<Copy ...>`](https://docs.microsoft.com/en-us/visualstudio/msbuild/copy-task?view=vs-2019) elements.  Wildcards are allowed.  `$(TargetDir)` refers to the original build output directory, so `<CreateItem>` will almost certainly use it for `Include` and `Exclude`.
+
+### See also
+  * [MSBuild Project File Schema](https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild-project-file-schema-reference?view=vs-2019)
+  * [MSBuild Tasks](https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild-task-reference?view=vs-2019)
+
+### Troubleshooting
+  * Was the path accidentally set WITH a trailing slash? (BAD: `PULSARLostColony\`, GOOD: `PULSARLostColony`)
+  * Was the path surrounded with double quotes (`"`) when running `setx`?
+  * **`PULSAR_PATH` is definitely right, but Visual Studio doesn't pick up on it.**
+    * Restart Visual Studio.  Like Command Prompt, VS doesn't noticed changes to environment variables while it's running.
 
 ## Reducing Number of DLLs in Project Output Directory
 Most assemblies referenced by PULSAR mods are already part of the game or .NET in general, so only the mod and "non-standard" assemblies need to be distributed.  However, Visual Studio's default behavior is to copy all relevant assemblies to the output folder, so it may be too cluttered and confusing to decide what to distribute.  This can be changed so only important assemblies are copied, making distribution more straight forward.
