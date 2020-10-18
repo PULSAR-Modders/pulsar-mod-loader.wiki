@@ -9,12 +9,14 @@ setx PULSAR_PATH "C:\Program Files (x86)\Steam\steamapps\common\PULSARLostColony
 Next, edit the `.csproj` as an XML/text file, scroll to the bottom, then paste the following before the `</project>` end tag:
 
 ```xml
+<!-- Copy extra files from solution dir to output dir (e.g., README.md) -->
 <Target Name="CopyMarkdownFiles" AfterTargets="AfterBuild">
   <CreateItem Include="$(SolutionDir)\*.md">
     <Output TaskParameter="Include" ItemName="MarkdownFiles" />
   </CreateItem>
   <Copy SourceFiles="@(MarkdownFiles)" DestinationFiles="@(MarkdownFiles->'$(OutDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
 </Target>
+<!-- Copy select files from output dir to Plugins dir -->
 <Target Name="DeployPlugin" AfterTargets="CopyMarkdownFiles" Condition="'$(PULSAR_PATH)' != '' AND Exists('$(PULSAR_PATH)')">
   <CombinePath BasePath="$(PULSAR_PATH)" Paths="PULSAR_LostColony_Data\Managed" >
     <Output TaskParameter="CombinedPaths" PropertyName="ManagedDir"/>
