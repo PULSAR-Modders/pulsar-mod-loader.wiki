@@ -1,7 +1,7 @@
 ## Auto-Copy to Plugin Dir on Build
 Instead of manually copying DLLs to the Plugins directory, MSBuild Targets can do it automatically after each successful build.  This saves a lot of copy/paste effort during rapid development.
 
-First, use Command Prompt to set the `PULSAR_PATH` environment variable to the directory containing `PULSAR_LostColony.exe` with no trailing slash, **and then restart Visual Studio**.  This helps keep things flexible when working with other developers who might use a different install path.
+First, use Command Prompt to set the `PULSAR_PATH` environment variable to the directory containing `PULSAR_LostColony.exe`, **and then restart Visual Studio**.  This helps keep things flexible when working with other developers who might use a different install path.
 ```batch
 setx PULSAR_PATH "C:\Program Files (x86)\Steam\steamapps\common\PULSARLostColony"
 ```
