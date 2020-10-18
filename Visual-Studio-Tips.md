@@ -17,7 +17,8 @@ Next, edit the `.csproj` as an XML/text file, scroll to the bottom, then paste t
   <Copy SourceFiles="@(MarkdownFiles)" DestinationFiles="@(MarkdownFiles->'$(OutDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
 </Target>
 <!-- Copy select files from output dir to Plugins dir -->
-<Target Name="DeployPlugin" AfterTargets="CopyMarkdownFiles" Condition="'$(PULSAR_PATH)' != '' AND Exists('$(PULSAR_PATH)')">
+<Target Name="DeployPlugin" AfterTargets="CopyMarkdownFiles" Condition="'$(PULSAR_PATH)' != ''">
+  <Error Condition="!Exists('$(PULSAR_PATH)')" Text="PULSAR_PATH set but directory doesn't exist!  Ensure the path is right: PULSAR_PATH='$(PULSAR_PATH)'" />
   <CombinePath BasePath="$(PULSAR_PATH)" Paths="PULSAR_LostColony_Data\Managed" >
     <Output TaskParameter="CombinedPaths" PropertyName="ManagedDir"/>
   </CombinePath>
@@ -34,9 +35,6 @@ Next, edit the `.csproj` as an XML/text file, scroll to the bottom, then paste t
   <Copy SourceFiles="@(MarkdownFiles)" DestinationFiles="@(MarkdownFiles->'$(PluginsDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
   <Copy SourceFiles="@(Assemblies)" DestinationFiles="@(Assemblies->'$(PluginsDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
 </Target>
-<Target Name="DeployPluginFailed" AfterTargets="CopyMarkdownFiles" Condition="'$(PULSAR_PATH)' != '' AND !Exists('$(PULSAR_PATH)')">
-  <Message Importance="High" Text="PULSAR_PATH set but directory doesn't exist!  PULSAR_PATH='$(PULSAR_PATH)'" />
-</Target>
 ```
 
 To create new variables, extend the [`<ProptertyGroup>`](https://docs.microsoft.com/en-us/visualstudio/msbuild/propertygroup-element-msbuild?view=vs-2019) section and refer to it as `$(ElementName)` (e.g., `<ManagedDir>` -> `$(ManagedDir)`).  This is useful to keep things readable and easy to update, especially when reusing the same values in multiple locations.
@@ -50,7 +48,6 @@ To change what gets included or excluded, add/update [`<CreateItem>`](https://do
   * [MSBuild Tasks](https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild-task-reference?view=vs-2019)
 
 ### Troubleshooting
-  * Was the path accidentally set WITH a trailing slash? (BAD: `PULSARLostColony\`, GOOD: `PULSARLostColony`)
   * Was the path surrounded with double quotes (`"`) when running `setx`?
   * **`PULSAR_PATH` is definitely right, but Visual Studio doesn't pick up on it.**
     * Restart Visual Studio.  Like Command Prompt, VS doesn't noticed changes to environment variables while it's running.
