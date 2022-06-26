@@ -10,7 +10,6 @@
 ## Libraries
 
  * [`Harmony`](https://github.com/pardeike/Harmony) - Easy patching of C# code at runtime.
- * [`PPL.CE`](https://github.com/TomRichter/PPL.CommonExtensions) - Basic functionality and QOL helpers for PULSAR mods.
 
 ## Services
 
