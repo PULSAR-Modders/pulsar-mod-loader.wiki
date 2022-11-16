@@ -1,4 +1,4 @@
-All plugins must be C# Class Libraries targeting .NET Framework 4.0+. See [this screenshot](https://i.imgur.com/X7bDnYr.png) for an example of project creation settings in Visual Studio Community 2017 ([free download](https://visualstudio.microsoft.com/vs/community/)).
+All plugins must be C# Class Libraries targeting .NET Framework 4.0+. See this ***OLD*** [screenshot](https://i.imgur.com/X7bDnYr.png) for an example of project creation settings in Visual Studio Community 2017 ([free download](https://visualstudio.microsoft.com/vs/community/)).
 
 Additionally, reference the following assemblies in your mod project as needed:
 
