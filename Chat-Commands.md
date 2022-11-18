@@ -1,4 +1,4 @@
-Chat Commands are created using classes which inherit from `PulsarModLoader.Chat.Commands.CommandRouter.ChatCommand`. No initialization is required, as the mod loader will find and instantiate all ChatCommand classes. Commands for use by clients without mods, known as Public Commands, will follow the same syntax and inherit from `PulsarModLoader.Chat.Commands.CommandRouter.PublicCommand`
+Chat Commands are created using classes which inherit from `PulsarModLoader.Chat.Commands.CommandRouter.ChatCommand`. No initialization is required, as the mod loader will find and instantiate all ChatCommand classes. Commands for use by clients without mods, known as Public Commands, will follow the same syntax and inherit from `PulsarModLoader.Chat.Commands.CommandRouter.PublicCommand`.
 
 ChatCommand classes require 3 method overrides for command aliases (command names), the command description, and the function for execution. There are 2 optional method overrides for usage examples and subcommand + variable autofilling.
 
