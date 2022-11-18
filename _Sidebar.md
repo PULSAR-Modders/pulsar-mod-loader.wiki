@@ -1,5 +1,5 @@
 - [Creating Mods](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Creating-Plugins)
-    - [ChatCommands](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Chat-Commands)
+    - [ChatCommand Class](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Chat-Commands)
     - [Harmony Tips](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Harmony-FAQ)
 - [Tools](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Useful-Tools)
 - [Visual Studio Techniques](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Visual-Studio-Tips)
