@@ -30,5 +30,11 @@ class DragonTurretMod : PulsarModLoader.Content.Components.Turret.TurretMod
 }
 ```
 
-## Getting the component subtype:
-Component subtypes are thrown into the log file on load, and can be acquired in game through each manager's ID request method, which simply requires the component name. For reactors, the method used is `ReactorModManager.GetReactorIDFromName(string ReactorName)`. All components have a similarly named method.
+## Getting the Component Subtype
+Component subtypes are thrown into the log file on load, and can be acquired in game through each manager's ID request method, which simply requires the component name. For reactors, the method used is `ReactorModManager.Instance.GetReactorIDFromName(string ReactorName)`. All components have a similarly named method.
+
+## Instantiating Components
+
+Each component manager has a class for instantiating the component. For Reactors, the following method is used: `ReactorModManager.Instance.CreateReactor(int Subtype, int level)`. All components have a similar method for instantiating components, each of which will instantiate a PLShipComponent of the specified type (PLReactor for this example).
+
+Additionally, all vanilla methods which instantiate components through their typeIDs will return modded components if the IDs match.
