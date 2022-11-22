@@ -1,4 +1,5 @@
 - [Creating Mods](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Creating-Mods)
+    - [PulsarMods](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/PulsarMod-Class)
     - [ChatCommands](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Chat-Commands)
     - [ComponentMods](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Component-Mod-Classes)
     - [ItemMods](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/ItemMod-Class)
@@ -6,6 +7,9 @@
     - [ModSettingsMenus](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/ModSettingsMenu-Class)
     - [PMLSaveDatas](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/PMLSaveData)
     - [SaveValues](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/SaveValue-Class)
+- Utilities
+    - [Messaging](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Messaging)
+    - [Helper Methods](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Helper-Methods)
 - [Harmony Tips](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Harmony-FAQ)
 - [Tools](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Useful-Tools)
 - [Visual Studio Techniques](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Visual-Studio-Tips)
