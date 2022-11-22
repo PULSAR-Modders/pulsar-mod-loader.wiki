@@ -19,7 +19,7 @@ namespace MyNamespace
 }
 ```
 
-##Calling ModMessages
+## Calling ModMessages
 Send a call to your RPC by using `PulsarModLoader.ModMessage.SendRPC()`. This method takes 4 arguments: the mod's harmonyIdentifier, the handlerIdentifier, the target PhotonPlayer or PhotonTargets, and arguments.
 
 The 'harmonyIdentifier' is the identifier for the PulsarMod class (required for mods to be loaded). Simply use a matching string.
