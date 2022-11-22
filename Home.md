@@ -1,1 +1,1 @@
-Welcome to the PULSAR Plugin Loader (PPL) wiki!
+Welcome to the PULSAR Mod Loader (PML) wiki!
