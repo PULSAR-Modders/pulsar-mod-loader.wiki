@@ -18,8 +18,6 @@ These details can be viewed in game by users using the F5 menu.
 
 It is recommended to use an 'X.X.X' format for your mod version to provide consistency to the user experience. The first position generally represents major versions of the mod, best used in cases where 1.0.0 looks entirely different from 2.0.0. The second position is for minor versions of the mod, best used when new features have been added. The third position is for patches and bug fixes where the user should not expect new features.
 
-![Version Image](https://commons.wikimedia.org/wiki/File:Semver.jpg#/media/File:Semver.jpg)
-
 ```C#
 public override string Version => "1.0.0";
 public override string Name => "Mod Name";
@@ -27,6 +25,8 @@ public override string Author => "Your Username";
 public override string ShortDescription => "A brief description";
 public override string LongDescription => "All the details";
 ```
+
+<p><a href="https://commons.wikimedia.org/wiki/File:Semver.jpg#/media/File:Semver.jpg"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Semver.jpg" alt="Semver.jpg" height="116" width="239"></a>
 
 ### MPRequirements
 
