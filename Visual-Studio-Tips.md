@@ -1,5 +1,23 @@
 ## Auto-Copy to Plugin Dir on Build
-Instead of manually copying DLLs to the Plugins directory, MSBuild Targets can do it automatically after each successful build.  This saves a lot of copy/paste effort during rapid development.
+Instead of manually copying DLLs to the Plugins directory, MSBuild Targets can do it automatically after each successful build.  This saves a lot of copy/paste effort during rapid development. There are two ways to handle this, best used by single developers and multiple developers of the same project respectively.
+
+
+### For solo developers
+
+Enter project > Properties > Build Events. Copy paste the following batch code into the text field for Post-Build events. Next, edit the MOD_DIR variable to target your mods folder.
+
+If the game is running and this code tries copying over an existing mod, there will likely be an exception preventing the code from executing properly. Sequential builds which do not rebuild the output files will not execute the code, so you will need to hit the rebuild button or set the build event to always run.
+
+```batch
+SET MOD_DIR="C:\Program Files (x86)\Steam\steamapps\common\PULSARLostColony\Mods\"
+
+IF EXIST %MOD_DIR% (
+    ECHO Copying DLLs to Mods directory...
+    XCOPY /Y /F "$(TargetPath)" %MOD_DIR%
+)
+```
+
+### For multiple developers
 
 First, use Command Prompt to set the `PULSAR_PATH` environment variable to the directory containing `PULSAR_LostColony.exe`, **and then restart Visual Studio**.  This helps keep things flexible when working with other developers who might use a different install path.
 ```batch
