@@ -30,8 +30,8 @@ namespace MyNamespace
 
         public override byte[] SaveData()
         {
+            //your savedata should be written here as a byte array.
             return new byte[0];
-            //your savedata should be written here via the binarywriter.
         }
     }
 }
@@ -41,7 +41,7 @@ The following are simple ways to use the LoadData and SaveData overrides. There 
 
 ### Using SaveData()
 
-Wrap your MemoryStream and BinaryReader in a using block to handle closing and releasing used resources. The Write() method will write most system types such as integers of various bit sizes, strings, and booleans.
+Wrap your MemoryStream and BinaryReader in a using block to handle closing and releasing used resources. The Write() method will write most system types such as integers of various bit sizes, strings, and booleans. Data is written to the stream in byte format meaning booleans take up 8 bits rather than 1, and strings will take up the remaining byte to finish off. 
 
 ```C#
 public override byte[] SaveData()
