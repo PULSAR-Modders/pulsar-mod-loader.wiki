@@ -7,6 +7,7 @@
     - [ModSettingsMenus](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/ModSettingsMenu-Class)
     - [PMLSaveDatas](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/PMLSaveData)
     - [SaveValues](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/SaveValue-Class)
+    - [Keybinds](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Keybinds)
 - Utilities
     - [Messaging](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Messaging)
     - [Helper Methods](https://github.com/PULSAR-Modders/pulsar-mod-loader/wiki/Helper-Methods)
