@@ -58,10 +58,10 @@ public override string ModID => base.ModID;
 This is meant to act like an on/off switch for the mod. `CanBeDisabled()` signals whether the mod has this option. `Enable()` and `Disable()` are used as functions which run when the mod is enabled and disabled. `IsEnabled()` returns the current setting.
 
 ```C#
-public override bool CanBeDisabled()
-public override void Disable()
-public override void Enable()
-public override bool IsEnabled()
+public override bool CanBeDisabled() {}
+public override void Disable() {}
+public override void Enable() {}
+public override bool IsEnabled() {}
 ```
 
 ### HarmonyIdentifier
