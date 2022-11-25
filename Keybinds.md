@@ -6,7 +6,7 @@ To register your keybind, add the `IKeybind` interface to your `PulsarMod` class
 #### NewBind() Arguments:
 * inName - The display name for the keybind, visible when users bind the key.
 * inID - The internal ID for the keybind.
-* inCategory - The category in the keybinds customizer under which your bind will appear. `Basics` is the recommended value.
+* inCategory - The category in the keybinds customizer under which your bind will appear. 'Basics' is the recommended value.
 * inKey - The default key for the bind.
 ```C#
 using PulsarModLoader;
