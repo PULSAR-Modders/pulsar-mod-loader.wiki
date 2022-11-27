@@ -1,5 +1,5 @@
-## Auto-Copy to Plugin Dir on Build
-Instead of manually copying DLLs to the Plugins directory, MSBuild Targets can do it automatically after each successful build.  This saves a lot of copy/paste effort during rapid development. There are two ways to handle this, best used by single developers and multiple developers of the same project respectively.
+## Auto-Copy to Mods Dir on Build
+Instead of manually copying DLLs to the Mods directory, MSBuild Targets can do it automatically after each successful build.  This saves a lot of copy/paste effort during rapid development. There are two ways to handle this, best used by single developers and multiple developers of the same project respectively.
 
 
 ### For solo developers
@@ -34,14 +34,14 @@ Next, edit the `.csproj` as an XML/text file, scroll to the bottom, then paste t
   </CreateItem>
   <Copy SourceFiles="@(MarkdownFiles)" DestinationFiles="@(MarkdownFiles->'$(OutDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
 </Target>
-<!-- Copy select files from output dir to Plugins dir -->
-<Target Name="DeployPlugin" AfterTargets="CopyMarkdownFiles" Condition="'$(PULSAR_PATH)' != ''">
+<!-- Copy select files from output dir to Mods dir -->
+<Target Name="DeployMod" AfterTargets="CopyMarkdownFiles" Condition="'$(PULSAR_PATH)' != ''">
   <Error Condition="!Exists('$(PULSAR_PATH)')" Text="PULSAR_PATH set but directory doesn't exist!  Ensure the path is right: PULSAR_PATH='$(PULSAR_PATH)'" />
   <CombinePath BasePath="$(PULSAR_PATH)" Paths="PULSAR_LostColony_Data\Managed" >
     <Output TaskParameter="CombinedPaths" PropertyName="ManagedDir"/>
   </CombinePath>
-  <CombinePath BasePath="$(PULSAR_PATH)" Paths="PULSAR_LostColony_Data\Managed\Plugins" >
-    <Output TaskParameter="CombinedPaths" PropertyName="PluginsDir"/>
+  <CombinePath BasePath="$(PULSAR_PATH)" Paths="Mods" >
+    <Output TaskParameter="CombinedPaths" PropertyName="ModsDir"/>
   </CombinePath>
   <CreateItem Include="$(TargetDir)\*.md">
     <Output TaskParameter="Include" ItemName="MarkdownFiles" />
@@ -49,9 +49,9 @@ Next, edit the `.csproj` as an XML/text file, scroll to the bottom, then paste t
   <CreateItem Include="$(TargetDir)\*.dll*">
     <Output TaskParameter="Include" ItemName="Assemblies" />
   </CreateItem>
-  <Message Importance="High" Text="Copying build output to Plugins directory: $(PluginsDir)" />
-  <Copy SourceFiles="@(MarkdownFiles)" DestinationFiles="@(MarkdownFiles->'$(PluginsDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
-  <Copy SourceFiles="@(Assemblies)" DestinationFiles="@(Assemblies->'$(PluginsDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+  <Message Importance="High" Text="Copying build output to Mods directory: $(ModsDir)" />
+  <Copy SourceFiles="@(MarkdownFiles)" DestinationFiles="@(MarkdownFiles->'$(ModsDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+  <Copy SourceFiles="@(Assemblies)" DestinationFiles="@(Assemblies->'$(ModsDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
 </Target>
 ```
 
@@ -81,6 +81,6 @@ In general, only assemblies specially added to your project need to be distribut
  * `0Harmony.dll`
  * `Assembly-*.dll`
  * `Pulsar.Assemblies.dll`
- * `PulsarPluginLoader.dll`
+ * `PulsarModLoader.dll`
  * `System*.dll`
  * `Unity*.dll`
