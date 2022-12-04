@@ -1,8 +1,8 @@
-This class is necessary for mod loading. If a mod file does not have this class, the mod loader will not load it. It contains many overridable objects however the only one which must be overridden is the `HarmonyIdentifier()` method.
+This class is necessary for mod loading. If a mod file does not have this class, the mod loader will not load it. It contains many overridable objects however the only one which must be overridden is the `HarmonyIdentifier()` method. For standardization, name this extension class 'Mod'.
 
 ## Example
 ```C#
-class mod : PulsarModLoader.PulsarMod
+class Mod : PulsarModLoader.PulsarMod
 {
     public override string HarmonyIdentifier()
     {
