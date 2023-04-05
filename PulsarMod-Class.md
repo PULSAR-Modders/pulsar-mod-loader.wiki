@@ -35,6 +35,7 @@ MPRequirements are used to signal for the mod loader which clients need the mod 
 * HideFromServerList - Hidden from server listings, and will not be sent to the host or clients.
 * Host - Clients will not connect to games when the host has this mod.
 * All - The host and clients must have this mod.
+* MatchVersion - Similar to none, but will ensure versions match.
 
 In the cases of 'Host' and 'All', Hash values are passed from client to host to verify integrity of the mod files.
 
