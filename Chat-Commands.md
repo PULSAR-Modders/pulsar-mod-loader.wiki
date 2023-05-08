@@ -61,3 +61,12 @@ public override void Execute(string arguments)
     //Code for execution...
 }
 ```
+
+
+The `Arguments()` Method provides autofill via tab key while typing for subcommands and arguments. This has features for autofilling with player names and roles by using %player_name or %player_role.
+```C#
+public override string[][] Arguments()
+{
+    return new string[][] { new string[] { "argOption1", "argOption2" } };;
+}
+```
